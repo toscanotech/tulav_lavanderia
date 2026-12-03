@@ -1,25 +1,27 @@
 const menu = document.querySelector('#menu');
 const shortcuts = document.querySelector('#atalhos');
-function showMenu(open) {
-  shortcuts.hidden = !open;
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-}
-menu.addEventListener('click', () => showMenu(shortcuts.hidden));
-document.addEventListener('click', event => {
-  if (event.target !== menu) showMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !shortcuts.hidden) {
-    showMenu(false);
-    menu.focus();
+if (menu && shortcuts) {
+  function showMenu(open) {
+    shortcuts.hidden = !open;
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   }
-});
-function updateHeader() {
-  document.body.classList.toggle('scrolled', window.scrollY > 70);
+  menu.addEventListener('click', () => showMenu(shortcuts.hidden));
+  document.addEventListener('click', event => {
+    if (event.target !== menu) showMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !shortcuts.hidden) {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  function updateHeader() {
+    document.body.classList.toggle('scrolled', window.scrollY > 70);
+  }
+  window.addEventListener('scroll', updateHeader, {passive: true});
+  updateHeader();
 }
-window.addEventListener('scroll', updateHeader, {passive: true});
-updateHeader();
 const dialog = document.querySelector('#dialog');
 const form = document.querySelector('#contact');
 const service = document.querySelector('#servico');
