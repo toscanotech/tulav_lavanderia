@@ -2,3 +2,4 @@
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.bar nav{display:none}#menu{display:block}.bar{height:76px}}
 @media(max-width:650px){.split,.about .wrap,.grid,.plans{grid-template-columns:1fr}.about .wrap{gap:4px}.hero figure img{aspect-ratio:1.75;border-radius:75px 75px 14px 14px}.hero .split{gap:30px}.grid{gap:24px}article>img{height:200px}.contacts{align-items:flex-start;flex-direction:column}.wrap,.bar{width:89%}footer{padding-right:56px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.btn,.choose{transition:transform .2s}.btn:hover,.choose:hover{transform:translateY(-2px)}}
+.about{position:relative;isolation:isolate;overflow:hidden}.about::after{content:"";position:absolute;z-index:-1;right:-50px;top:0;width:190px;height:100%;background:url("assets/bolhas.webp") top right/cover no-repeat;opacity:.09}
