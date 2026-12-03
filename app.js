@@ -22,13 +22,9 @@ window.addEventListener('scroll', updateHeader, {passive: true});
 updateHeader();
 const dialog = document.querySelector('#dialog');
 const form = document.querySelector('#contact');
-const ready = document.querySelector('#ready');
 const service = document.querySelector('#servico');
-const message = document.querySelector('#message');
 document.querySelectorAll('[data-service]').forEach(button => {
   button.addEventListener('click', () => {
-    form.hidden = false;
-    ready.hidden = true;
     service.value = button.dataset.service;
     dialog.showModal();
     document.querySelector('#nome').focus();
@@ -40,23 +36,11 @@ dialog.addEventListener('click', event => {
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', event => {
   event.preventDefault();
   const name = document.querySelector('#nome').value.trim();
   if (!name) { document.querySelector('#nome').focus(); return; }
   const notes = document.querySelector('#obs').value.trim();
-  message.value = 'Olá, tulav! Meu nome é ' + name + '. Tenho interesse em ' + service.value + '.' + (notes ? '\nObservações: ' + notes : '');
-  form.hidden = true;
-  ready.hidden = false;
-  const status = document.querySelector('#status');
-  status.textContent = 'Copie a mensagem e abra a conversa pelo botão abaixo.';
-  try {
-    const copying = navigator.clipboard.writeText(message.value);
-    window.open('https://ig.me/m/tulav.oficial', '_blank', 'noopener');
-    await copying;
-    status.textContent = 'Mensagem copiada! Cole no Direct e toque em Enviar.';
-  } catch {
-    message.focus();
-    message.select();
-  }
+  const message = 'Olá, tulav! Meu nome é ' + name + '. Tenho interesse em ' + service.value + '.' + (notes ? '\nObservações: ' + notes : '');
+  window.location.assign('https://wa.me/5519989854848?text=' + encodeURIComponent(message));
 });
