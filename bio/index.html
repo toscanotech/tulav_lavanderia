@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#283f83">
+<title>tulav | Links da lavanderia em Americana</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<style>
+body{margin:0;background:var(--pale)}
+.bio-header{background:var(--navy);padding:38px 20px 34px;text-align:center;border-radius:0 0 32px 32px}
+.bio-header img{width:min(195px,58vw);height:auto;display:block;margin:0 auto 10px}
+.bio-header h1{font-size:1.16rem;font-weight:650;letter-spacing:.015em}
+.bio-header p{margin:3px 0 0;color:#edf6fc}
+.bio-links{display:grid;gap:12px;width:min(88%,440px);margin:28px auto 42px}
+.bio-links a,.bio-links button{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 22px;min-height:56px;background:white;border:1px solid #cddbeb;border-radius:18px;text-decoration:none;color:var(--navy);font-weight:700;box-shadow:0 3px 12px #283f830b}
+.bio-links a span{color:var(--sky)}
+.bio-links button{justify-content:center;background:#13794d;color:white;border-color:#13794d}
+.bio-links svg{width:24px;flex-shrink:0}
+.bio-links a:hover{border-color:var(--sky)}
+</style>
+</head>
+<body>
+<header class="bio-header"><img src="/assets/marca.webp" alt="tulav"><h1>Lavanderia express em Americana</h1><p>Todos os dias, das 6h às 22h</p></header>
+<main><nav class="bio-links" aria-label="Links da tulav">
+<a href="/#sobre">Sobre<span aria-hidden="true">↗</span></a>
+<a href="/#servicos">Serviços<span aria-hidden="true">↗</span></a>
+<a href="/#delivery">Delivery<span aria-hidden="true">↗</span></a>
+<a href="/#cuidados">Cuidados<span aria-hidden="true">↗</span></a>
+<button type="button" data-service="" aria-haspopup="dialog" aria-controls="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.4 23.6l6.1-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21.1a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.8 9.8 0 1 1 12 21.1Zm5.4-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-3.9-3.4c-.1-.3 0-.4.1-.5l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.5-.5-.5-.7-.5H8c-.3 0-.6.1-.8.4-.6.6-1 1.4-1 2.3 0 1.4 1 2.8 1.2 3 .2.2 2.1 3.3 5.1 4.6 2 .9 2.8.9 3.8.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg> Entrar em contato no WhatsApp</button>
+</nav></main>
+<dialog id="dialog" aria-labelledby="contact-title"><button id="close" aria-label="Fechar formulário">×</button><h2 id="contact-title">Fale com a tulav</h2><form id="contact"><label>Seu nome<input id="nome" required maxlength="100" autocomplete="given-name"></label><label>Serviço desejado<select id="servico" required><option value="">Selecione um serviço</option><option>Lavagem de edredom</option><option>Secadora de roupa</option><option>Clube Lar Organizado</option><option>Clube Lar Leve</option><option>Clube Lar Aconchegante</option><option>Lavadora de roupa</option><option>Delivery Essencial</option><option>Delivery Conforto</option><option>Delivery avulso</option></select></label><label>Observações (opcional)<textarea id="obs" maxlength="1200" rows="3"></textarea></label><p>Sua mensagem será aberta no WhatsApp da tulav.</p><button class="btn blue" type="submit">Enviar mensagem</button></form></dialog>
+</body></html>
